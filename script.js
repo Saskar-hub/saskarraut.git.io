@@ -10,12 +10,12 @@ const skills = {
   "Tools": ["Git", "GitHub", "Google Colab", "MS Office"]
 };
 const projects = [
+  ["<a href=\"https://github.com/Saskar-hub/Ice-Creaam-shop\" target=\"_blank\" rel=\"noopener\">Ice Cream Shop Website</a>", "Django, SQLite, HTML, CSS", "Built a multi-page website (Home, About, Services, Contact) and published it on GitHub."],
   ["Personal Portfolio Website", "Self-directed project", "Built with Django, HTML and CSS while learning Python."],
   ["Simple Animation Game", "1st-year BSc coursework", "A game developed in Java using Processing, focused on simple animations."]
-  ["Ice cream shop", "Django, SQLite, HTML, CSS", "•	Built a multi-page website (Home, About, Services, Contact) and published it on GitHub."]
 ];
 const education = [
-  ["Sep 2025 – Expected 2029/2030", "BSc (Hons) Data Science", "British International College, Nepal, with Keele University, UK"],
+  ["Sep 2025 – Expected 2029", "BSc (Hons) Data Science", "British International College, Nepal, with Keele University, UK"],
   ["2025, GPA 3.26", "+2 / NEB Grade XII, Science with Computer Science", "Trinity International Secondary School, Dillibazar, Kathmandu"],
   ["2023, GPA 3.65", "SEE, Grade 10", "United School, Imadol, Lalitpur. Awarded the PABSON Certificate of Honour."]
 ];
@@ -38,7 +38,7 @@ const tags = filter => Object.entries(skills)
 const pages = {
   home: () => `<section class="hero"><div>
     <h1>Saskar Raut</h1><div class="role" id="typed"></div>
-    <p>Second-year BSc (Hons) Data Science student with practical training in Python, Pandas, NumPy, Matplotlib, Seaborn and foundational machine learning. Also trained in web development and graphic design, which helps me present data clearly. Seeking an internship in a data analytics or IT role.</p>
+    <p>Second-year BSc (Hons) Data Science student with training in Python, data analysis, visualization and web development with Django. Seeking an internship in a data analytics or IT role.</p>
     <div class="actions"><a class="btn main" href="#contact">Contact me</a><a class="btn" href="Saskar_CV.docx" download>Download CV</a></div>
     </div><div class="photo"><img src="photo.png" alt="Saskar Raut"></div></section>`,
   skills: () => `<h2>Skills</h2><div class="filters">${["All", ...Object.keys(skills)].map(g => `<button aria-pressed="${g === "All"}">${g}</button>`).join("")}</div>
@@ -59,7 +59,7 @@ async function loadRepos() {
   try {
     const res = await fetch(`https://api.github.com/users/${GITHUB}/repos?sort=updated&per_page=20`);
     if (!res.ok) throw new Error(res.status);
-    const repos = (await res.json()).filter(r => !r.fork && !r.name.endsWith(".github.io")).slice(0, 6);
+    const repos = (await res.json()).filter(r => !r.fork && !r.name.endsWith(".git.io")).slice(0, 6);
     box.innerHTML = repos.map(r => card([
       `<a href="${esc(r.html_url)}" target="_blank" rel="noopener">${esc(r.name)}</a>`,
       esc(r.language || "Repository"), esc(r.description || "")
