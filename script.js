@@ -1,5 +1,9 @@
 // Edit your details here; the pages update automatically.
 const GITHUB = "Saskar-hub";
+const tech = {
+  "portfolio": "Python, Django, HTML, CSS",
+  "Ice-Creaam-shop": "Python, Django, HTML, CSS"
+};
 const roles = ["Data Science Student", "Python Programmer", "Data Analysis Learner", "Web Developer"];
 const skills = {
   "Programming": ["Python (including OOP)", "Java (Processing)", "SQL", "JavaScript", "PHP"],
@@ -62,7 +66,7 @@ async function loadRepos() {
     const repos = (await res.json()).filter(r => !r.fork && !r.name.endsWith(".git.io")).slice(0, 6);
     box.innerHTML = repos.map(r => card([
       `<a href="${esc(r.html_url)}" target="_blank" rel="noopener">${esc(r.name)}</a>`,
-      esc(r.language || "Repository"), esc(r.description || "")
+            esc(tech[r.name] || r.language || "Repository"), esc(r.description || "")
     ])).join("") || "<p>No public repositories yet.</p>";
   } catch {
     box.innerHTML = `<p>Couldn’t load repositories. <a href="https://github.com/${GITHUB}">View them on GitHub</a>.</p>`;
