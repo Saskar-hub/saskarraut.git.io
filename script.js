@@ -14,7 +14,7 @@ const skills = {
   "Tools": ["Git", "GitHub", "Google Colab", "MS Office"]
 };
 const projects = [
-  ["<a href=\"https://github.com/Saskar-hub/Ice-Creaam-shop\" target=\"_blank\" rel=\"noopener\">Ice Cream Shop Website</a>", "Django, SQLite, HTML, CSS", "Built a multi-page website (Home, About, Services, Contact) and published it on GitHub."],
+  ["Ice Cream Shop Website", "Django, SQLite, HTML, CSS", "Built a multi-page website (Home, About, Services, Contact) and published it on GitHub."],
   ["Personal Portfolio Website", "Self-directed project", "Built with Django, HTML and CSS while learning Python."],
   ["Simple Animation Game", "1st-year BSc coursework", "A game developed in Java using Processing, focused on simple animations."]
 ];
